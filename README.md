@@ -49,12 +49,12 @@ The repository contains separate Markdown files for each training day, detailing
 | Day 06 | Data Manipulation using Pandas | ✅ Completed |
 | Day 07 | Data Cleaning and Preprocessing | ✅ Completed |
 | Day 08 | Exploratory Data Analysis (EDA) | ✅ Completed |
-| Day 09 | Data Visualization using Matplotlib | ⏳ Pending |
-| Day 10 | Data Visualization using Seaborn | ⏳ Pending |
-| Day 11 | SQL Fundamentals | ⏳ Pending |
-| Day 12 | SQL Queries and Data Analysis | ⏳ Pending |
-| Day 13 | Statistics for Data Analytics | ⏳ Pending |
-| Day 14 | Introduction to Machine Learning | ⏳ Pending |
+| Day 09 | Data Visualization using Matplotlib | ✅ Completed |
+| Day 10 | Data Visualization using Seaborn | ✅ Completed |
+| Day 11 | SQL Fundamentals | ✅ Completed |
+| Day 12 | SQL Queries and Data Analysis | ✅ Completed |
+| Day 13 | Statistics for Data Analytics | ✅ Completed |
+| Day 14 | Introduction to Machine Learning | ✅ Completed |
 | Day 15 | Supervised Learning | ⏳ Pending |
 | Day 16 | Linear and Logistic Regression | ⏳ Pending |
 | Day 17 | Decision Trees and Random Forest | ⏳ Pending |
