@@ -1,103 +1,54 @@
-# Data Analytics and Machine Learning (4 Week Training)
+# Car Price Prediction — Full Project
 
----
+## Project structure
+```text
+Car_Price_Prediction_Full_Code/
+├── app.py
+├── requirements.txt
+├── setup.py
+├── data/
+├── Artifacts/
+└── src/
+    ├── components/
+    │   ├── Data_ingestion.py
+    │   ├── Data_transformation.py
+    │   └── Model_trainer.py
+    └── pipeline/
+        ├── Training_pipeline.py
+        └── Prediction_pipeline.py
+```
 
-## Introduction
+## Run on Windows in VS Code
+Open this folder in VS Code, then run these commands in its terminal:
 
-Welcome to my Data Analytics and Machine Learning Training Diary!
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m src.pipeline.Training_pipeline
+python -m streamlit run app.py
+```
 
-This repository serves as a day-by-day record of my learning journey during my Data Analytics and Machine Learning training. The purpose of this repository is to document the concepts I learn, the projects I build, the practical tasks I perform, the challenges I encounter, and the solutions I discover throughout the training period.
+If PowerShell blocks environment activation:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
 
-By maintaining this diary, I aim to:
+Open the local URL printed by Streamlit, usually http://localhost:8501.
 
-- Track my daily progress and learning milestones.
-- Build a habit of documenting technical work.
-- Improve my practical knowledge of Data Analytics and Machine Learning.
-- Create a reference for future revision.
-- Showcase my consistency and practical experience in data analytics.
+## Dataset format
+Place your actual CSV at `data/used_cars.csv`. It must include:
+`brand, model_year, milage, fuel_type, hp, transmission, accident, clean_title, price`
 
-The repository contains separate Markdown files for each training day, detailing the topics covered, tasks completed, key learnings, and future goals.
+The code also accepts `mileage` instead of `milage`, and `horsepower` instead of `hp`.
+`accident` and `clean_title` should be encoded as 0/1.
 
----
+If no CSV exists, the training script creates a synthetic dataset to demonstrate that the full application runs. Predictions from synthetic data are not real market estimates. Replace it with your real dataset for meaningful results.
 
-## Technologies Covered
+## Retrain
+After replacing the CSV, rerun:
+`python -m src.pipeline.Training_pipeline`
 
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- SQL
-- Microsoft Excel
-- Power BI
-- Scikit-learn
-- Google Colab
-- Jupyter Notebook
-- Git & GitHub
-
----
-
-## Training Progress
-
-| Day | Topics Covered | Status |
-|---|---|---|
-| Day 01 | Introduction to Data Analytics and Machine Learning | ✅ Completed |
-| Day 02 | Python Fundamentals | ✅ Completed |
-| Day 03 | Python Data Types and Data Structures | ✅ Completed |
-| Day 04 | Functions, Loops and Conditional Statements | ✅ Completed |
-| Day 05 | Introduction to NumPy | ✅ Completed |
-| Day 06 | NumPy Arrays and Operations | ✅ Completed |
-| Day 07 | Introduction to Pandas | ✅ Completed |
-| Day 08 | Data Manipulation using Pandas | ✅ Completed |
-| Day 09 | Data Cleaning and Preprocessing | ✅ Completed |
-| Day 10 | Exploratory Data Analysis (EDA) | ✅ Completed |
-| Day 11 | Data Visualization using Matplotlib | ✅ Completed |
-| Day 12 | Data Visualization using Seaborn | ✅ Completed |
-| Day 13 | SQL Fundamentals and Queries | ✅ Completed |
-| Day 14 | Advanced SQL and Data Analysis | ✅ Completed |
-| Day 15 | Introduction to Statistics for Data Analytics | ✅ Completed |
-| Day 16 | Introduction to Machine Learning | ✅ Completed |
-| Day 17 | Supervised Learning Algorithms | ✅ Completed |
-| Day 18 | Linear Regression and Logistic Regression | ✅ Completed |
-| Day 19 | Decision Trees and Random Forest | ✅ Completed |
-| Day 20 | Unsupervised Learning and Clustering | ✅ Completed |
-| Day 21 | K-Means Clustering Implementation | ✅ Completed |
-| Day 22 | Model Training and Testing | ✅ Completed |
-| Day 23 | Model Evaluation and Performance Metrics | ✅ Completed |
-| Day 24 | Machine Learning Project Implementation | ✅ Completed |
-| Day 25 | Final Testing, Analysis and Project Documentation | ✅ Completed |
-
-## Daily Training Diary
-
-Each day has a separate Markdown file containing:
-
-- Topics Covered
-- Practical Implementation
-- Tasks Completed
-- Key Learnings
-- Challenges Faced
-- Solutions
-- Future Goals
-
----
-
-## Learning Outcomes
-
-By the end of this training, I aim to:
-
-- Understand the fundamentals of Data Analytics.
-- Work with datasets using Python libraries.
-- Perform data cleaning and preprocessing.
-- Conduct exploratory data analysis.
-- Create meaningful data visualizations.
-- Understand and implement machine learning algorithms.
-- Train and evaluate predictive models.
-- Develop practical data analytics and machine learning projects.
-
----
-
-## Conclusion
-
-This repository represents my continuous learning, practical implementation, and progress in Data Analytics and Machine Learning. It serves as a record of my technical growth, problem-solving abilities, and hands-on experience throughout the training period.
-
-**Thank you for visiting my repository!**
+The best-performing model is saved in `Artifacts/best_model.joblib`. A model comparison report is saved as `Artifacts/model_comparison.csv`.
